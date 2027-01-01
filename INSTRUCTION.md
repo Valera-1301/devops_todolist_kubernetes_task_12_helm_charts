@@ -58,6 +58,10 @@ kubectl get all,cm,secret,ing -A
 If Helm install fails:
 
 ```bash
+helm lint .infrastructure/helm-chart/todoapp
+helm template todoapp .infrastructure/helm-chart/todoapp
+
+```bash
 helm lint helm-chart/todoapp
 helm template todoapp helm-chart/todoapp
 ```
