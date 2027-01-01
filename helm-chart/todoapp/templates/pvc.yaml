@@ -1,9 +1,8 @@
-# pvc.yaml
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: {{ .Release.Name }}-{{ .Chart.Name }}-pvc
-  namespace: {{ .Values.namespace }}
+  name: {{ .Chart.Name }}-pvc
+  namespace: {{ .Chart.Name }}-{{ .Values.namespace }}
 spec:
   accessModes:
     - ReadWriteMany

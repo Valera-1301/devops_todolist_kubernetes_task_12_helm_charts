@@ -1,8 +1,8 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ .Release.Name }}-{{ .Chart.Name }}
-  namespace: {{ .Values.namespace }}
+  name: {{ .Chart.Name }}-deployment
+  namespace: {{ .Chart.Name }}-{{ .Values.namespace }}
 spec:
   replicas: {{ .Values.replicaCount }}
   strategy:
@@ -18,7 +18,7 @@ spec:
       labels:
         app: {{ .Chart.Name }}
     spec:
-      serviceAccountName: {{ .Values.serviceAccount.name }}
+      serviceAccountName: {{ .Chart.Name }}-{{ .Values.serviceAccount.name }}
       affinity:
         nodeAffinity:
           preferredDuringSchedulingIgnoredDuringExecution:
@@ -49,13 +49,13 @@ spec:
             - name: PYTHONUNBUFFERED
               valueFrom:
                 configMapKeyRef:
-                  name: {{ .Release.Name }}-{{ .Chart.Name }}-config
+                  name: {{ .Chart.Name }}-config
                   key: PYTHONUNBUFFERED
 {{- range $key, $value := .Values.secret.data }}
             - name: {{ $key }}
               valueFrom:
                 secretKeyRef:
-                  name: {{ $.Release.Name }}-{{ $.Chart.Name }}-secret
+                  name: {{ $.Chart.Name }}-secret
                   key: {{ $key }}
 {{- end }}
           resources:
@@ -89,10 +89,10 @@ spec:
       volumes:
         - name: data
           persistentVolumeClaim:
-            claimName: {{ .Release.Name }}-{{ .Chart.Name }}-pvc
+            claimName: {{ .Chart.Name }}-pvc
         - name: config
           configMap:
-            name: {{ .Release.Name }}-{{ .Chart.Name }}-config
+            name: {{ .Chart.Name }}-config
         - name: secret
           secret:
-            secretName: {{ .Release.Name }}-{{ .Chart.Name }}-secret
+            secretName: {{ .Chart.Name }}-secret

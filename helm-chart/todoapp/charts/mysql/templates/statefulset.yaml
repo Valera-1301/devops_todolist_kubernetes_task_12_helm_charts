@@ -1,10 +1,10 @@
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
-  name: {{ .Release.Name }}-{{ .Chart.Name }}
-  namespace: {{ .Values.namespace }}
+  name: {{ .Chart.Name }}-statefulset
+  namespace: {{ .Chart.Name }}-{{ .Values.namespace }}
 spec:
-  serviceName: {{ .Release.Name }}-{{ .Chart.Name }}-headless
+  serviceName: {{ .Chart.Name }}-headless
   replicas: {{ .Values.replicaCount }}
   selector:
     matchLabels:
@@ -46,7 +46,7 @@ spec:
             - name: {{ $key }}
               valueFrom:
                 secretKeyRef:
-                  name: {{ $.Release.Name }}-{{ $.Chart.Name }}-secret
+                  name: {{ $.Chart.Name }}-secret
                   key: {{ $key }}
 {{- end }}
           resources:

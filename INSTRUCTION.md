@@ -27,7 +27,15 @@ Expected: release `todoapp` is `deployed`.
 kubectl get all,cm,secret,ing -A
 ```
 
-Expected: ToDo Deployment, Service, HPA, PV, PVC, Secret, ConfigMap, Ingress, and MySQL StatefulSet, Service, Secret are present.
+Expected: ToDo Deployment, Service, HPA, Secret, ConfigMap, Ingress, and MySQL StatefulSet, Service, Secret are present.
+
+Validate PersistentVolumes and PersistentVolumeClaims explicitly, because `kubectl get all` does not include PV/PVC:
+
+```bash
+kubectl get pv,pvc -A
+```
+
+Expected: PV and PVC are present and `Bound`.
 
 ## Validate Application Access
 

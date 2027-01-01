@@ -1,8 +1,7 @@
-# pv.yaml
 apiVersion: v1
 kind: PersistentVolume
 metadata:
-  name: {{ .Release.Name }}-{{ .Chart.Name }}-pv
+  name: {{ .Chart.Name }}-pv
 spec:
   capacity:
     storage: {{ .Values.pv.capacity }}
@@ -11,5 +10,5 @@ spec:
   persistentVolumeReclaimPolicy: Delete
   storageClassName: {{ .Values.pv.storageClassName }}
   hostPath:
-    path: /tmp/{{ .Release.Name }}-{{ .Chart.Name }}-data
+    path: /tmp/{{ .Chart.Name }}-data
     type: DirectoryOrCreate
